@@ -5,7 +5,7 @@
     font-family: 'Poppins', sans-serif;
 }
 
-body{
+.box {
     display:flex;
     justify-content: center;
     align-items: center;
@@ -83,4 +83,41 @@ p a{
 
 p a:hover{
     text-decoration:underline;
+}
+
+header{
+    position:sticky;
+    top: 0;
+}
+
+.logo img {
+  height: 60px;  /* Controls the logo size */
+  width: auto;   /* Keeps the original aspect ratio */
+  display: block;
+}
+
+.navbar{
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    background: midnightblue;
+    padding: 15px 30px;
+}
+
+.nav-links{
+    List-style: none;
+    display:flex;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a{
+    color:#fff;
+    text-decoration:none;
+    font-size:16px;
+}
+
+.nav-links a:hover{
+    color:lightsteelblue;
 }
