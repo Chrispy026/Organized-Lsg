@@ -1,0 +1,168 @@
+:root {
+    --midnight: #0b1f4b;
+    --midnight-hover: #14307a;
+    --sky: #87ceeb;
+    --steel: #b0c4de;
+    --text: #1b1b1b;
+    --error: #8b0000;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--steel);
+    color: var(--text);
+}
+
+/* ---------- Header ---------- */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    background: var(--midnight);
+    padding: 10px 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.logo img {
+    height: 50px;
+    width: auto;
+    display: block;
+}
+
+/* ---------- Layout ---------- */
+.box {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px 0;
+}
+
+.container {
+    width: 100%;
+    margin: 0 15px;
+    display: flex;
+    justify-content: center;
+}
+
+.form-box {
+    display: none;
+    width: 100%;
+    max-width: 450px;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+    background: var(--sky);
+}
+
+.form-box.active {
+    display: block;
+}
+
+h2 {
+    font-size: 28px;
+    text-align: center;
+    margin-bottom: 20px;
+    color: var(--midnight);
+}
+
+/* ---------- Form controls ---------- */
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--midnight);
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px 10px;
+    margin-bottom: 16px;
+    font-size: 16px;
+    border-radius: 6px;
+    border: 2px solid transparent;
+    background: #fff;
+    color: var(--text);
+    transition: border-color 0.3s;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--midnight);
+}
+
+button {
+    width: 100%;
+    min-height: 48px;           /* NFR-009: touch target >= 44px */
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: var(--midnight);
+    color: #fff;
+    margin: 8px 0 16px;
+    transition: background 0.3s;
+}
+
+button:hover,
+button:focus-visible {
+    background: var(--midnight-hover);
+}
+
+p {
+    font-size: 14px;
+    text-align: center;
+    margin: 10px 0;
+}
+
+p a {
+    color: var(--midnight);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.note {
+    font-size: 13px;
+    text-align: left;
+}
+
+.message {
+    min-height: 20px;
+    font-weight: 600;
+}
+
+.message.error { color: var(--error); }
+.message.success { color: #0b4b1f; }
+
+@media (max-width: 400px) {
+    .form-box { padding: 20px; }
+    .logo { font-size: 18px; }
+}
