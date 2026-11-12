@@ -1,168 +1,123 @@
-:root {
-    --midnight: #0b1f4b;
-    --midnight-hover: #14307a;
-    --sky: #87ceeb;
-    --steel: #b0c4de;
-    --text: #1b1b1b;
-    --error: #8b0000;
-}
-
-* {
+*{
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
+    box-sizing: border-box ;
     font-family: 'Poppins', sans-serif;
 }
 
-body {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    background: var(--steel);
-    color: var(--text);
-}
-
-/* ---------- Header ---------- */
-header {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-}
-
-.navbar {
-    display: flex;
-    align-items: center;
-    background: var(--midnight);
-    padding: 10px 20px;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: #fff;
-    text-decoration: none;
-    font-size: 20px;
-    font-weight: 600;
-}
-
-.logo img {
-    height: 50px;
-    width: auto;
-    display: block;
-}
-
-/* ---------- Layout ---------- */
 .box {
-    flex: 1;
-    display: flex;
+    display:flex;
     justify-content: center;
     align-items: center;
-    padding: 24px 0;
+    min-height: 100vh;
+    background: lightsteelblue;
+    color: #333;
 }
 
-.container {
-    width: 100%;
-    margin: 0 15px;
-    display: flex;
-    justify-content: center;
+.container{
+    margin:0 15px;
 }
 
-.form-box {
-    display: none;
-    width: 100%;
+.form-box{
+    width:100%;
     max-width: 450px;
     padding: 30px;
     border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
-    background: var(--sky);
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    background:skyblue; 
+    display:none;  
 }
 
-.form-box.active {
-    display: block;
+.form-box.active{
+    display:block;
 }
 
-h2 {
-    font-size: 28px;
-    text-align: center;
+h2{
+    font-size:30px;
+    text-align:center;
     margin-bottom: 20px;
-    color: var(--midnight);
-}
-
-/* ---------- Form controls ---------- */
-label {
-    display: block;
-    font-size: 14px;
-    font-weight: 600;
-    margin-bottom: 4px;
-    color: var(--midnight);
 }
 
 input,
-select {
-    width: 100%;
-    padding: 12px 10px;
-    margin-bottom: 16px;
-    font-size: 16px;
-    border-radius: 6px;
-    border: 2px solid transparent;
-    background: #fff;
-    color: var(--text);
-    transition: border-color 0.3s;
+select{
+    width:100%;
+    padding:10px;
+    margin-bottom: 20px;
+    font-size:16px;
+    border-radius:6px;
+    outline:none;
+    border:none;
+    color:#333;
+    transition: 0.5s;
 }
 
-input:focus,
-select:focus {
-    outline: none;
-    border-color: var(--midnight);
+button{
+    width:100%;
+    padding:12px;
+    font-size:16px;
+    border-radius:6px;
+    cursor:pointer;
+    border:none;
+    background:midnightblue;
+    color:#fff;
+    cursor:pointer;
+    margin-bottom: 20px;
+    font-weight: bold;
+    transition: 0.5s;
 }
 
-button {
-    width: 100%;
-    min-height: 48px;           /* NFR-009: touch target >= 44px */
-    padding: 12px;
-    font-size: 16px;
-    font-weight: 600;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    background: var(--midnight);
-    color: #fff;
-    margin: 8px 0 16px;
-    transition: background 0.3s;
+button:hover{
+    background:darkblue;
 }
 
-button:hover,
-button:focus-visible {
-    background: var(--midnight-hover);
+p{
+    font-size:14px;
+    text-align:center;
+    margin:10px 0;
 }
 
-p {
-    font-size: 14px;
-    text-align: center;
-    margin: 10px 0;
+p a{
+    color:darkslateblue;
+    text-decoration:none;
 }
 
-p a {
-    color: var(--midnight);
-    font-weight: 600;
-    text-decoration: underline;
+p a:hover{
+    text-decoration:underline;
 }
 
-.note {
-    font-size: 13px;
-    text-align: left;
+header{
+    position:sticky;
+    top: 0;
 }
 
-.message {
-    min-height: 20px;
-    font-weight: 600;
+.logo img {
+  height: 60px;  /* Controls the logo size */
+  width: auto;   /* Keeps the original aspect ratio */
+  display: block;
 }
 
-.message.error { color: var(--error); }
-.message.success { color: #0b4b1f; }
+.navbar{
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    background: midnightblue;
+    padding: 15px 30px;
+}
 
-@media (max-width: 400px) {
-    .form-box { padding: 20px; }
-    .logo { font-size: 18px; }
+.nav-links{
+    List-style: none;
+    display:flex;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a{
+    color:#fff;
+    text-decoration:none;
+    font-size:16px;
+}
+
+.nav-links a:hover{
+    color:lightsteelblue;
 }
