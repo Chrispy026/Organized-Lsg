@@ -30,8 +30,10 @@ $user = $user ?? null;
 
         <?php if ($user): ?>
         <div class="nav-right">
+            <a href="documents.php">Documents</a>
             <?php if ($user['role'] === 'admin'): ?>
                 <a href="admin_accounts.php">Manage Accounts</a>
+                <a href="admin_log.php">Activity Log</a>
             <?php endif; ?>
             <span class="who"><?= e($user['full_name']) ?> (<?= e($user['role']) ?>)</span>
             <!-- Logout is a small POST form (with CSRF token) so other sites can't log you out. -->

@@ -133,7 +133,7 @@ function require_login(PDO $pdo): array
     // separately, so the value can never be mistaken for SQL code (stops "SQL injection").
     // NEVER build SQL by joining strings with user input.
     $stmt = $pdo->prepare(
-        'SELECT u.id, u.full_name, u.email, u.role, u.status, c.name AS committee
+        'SELECT u.id, u.full_name, u.email, u.role, u.status, u.committee_id, c.name AS committee
            FROM users u
            LEFT JOIN committees c ON c.id = u.committee_id
           WHERE u.id = :id'

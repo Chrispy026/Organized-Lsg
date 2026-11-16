@@ -10,12 +10,12 @@ require __DIR__ . '/includes/auth.php';
 // rest of the page never runs. It returns the current user's details otherwise.
 $user = require_login($pdo);
 
-// The modules from your SRS, in build order: [title, requirement IDs, description].
+// The modules from your SRS, in build order: [title, requirement IDs, description, link or null if not built yet].
 $modules = [
-    ['Documents',  'FR-004 to FR-008', 'Upload, search, download and track documents.'],
-    ['Requests',   'FR-011 to FR-016', 'Student requests, status and history.'],
-    ['Tasks & Calendar', 'FR-017 to FR-020', 'Activities, task assignment and status.'],
-    ['Reports',    'FR-022 to FR-026', 'Attendance, financial and activity reports.'],
+    ['Documents',  'FR-003 to FR-009', 'Upload, search, download and track documents.', 'documents.php'],
+    ['Requests',   'FR-011 to FR-016', 'Student requests, status and history.', null],
+    ['Tasks & Calendar', 'FR-017 to FR-020', 'Activities, task assignment and status.', null],
+    ['Reports',    'FR-022 to FR-026', 'Attendance, financial and activity reports.', null],
 ];
 
 $pageTitle = 'Dashboard';
@@ -32,12 +32,20 @@ require __DIR__ . '/includes/header.php';
     </p>
 
     <div class="cards">
-        <?php foreach ($modules as [$title, $ids, $text]): ?>
-            <div class="card">
-                <h3><?= e($title) ?></h3>
-                <p><?= e($text) ?></p>
-                <span class="badge"><?= e($ids) ?> · coming soon</span>
-            </div>
+        <?php foreach ($modules as [$title, $ids, $text, $link]): ?>
+            <?php if ($link): ?>
+                <a class="card card-link" href="<?= e($link) ?>">
+                    <h3><?= e($title) ?></h3>
+                    <p><?= e($text) ?></p>
+                    <span class="badge"><?= e($ids) ?></span>
+                </a>
+            <?php else: ?>
+                <div class="card">
+                    <h3><?= e($title) ?></h3>
+                    <p><?= e($text) ?></p>
+                    <span class="badge"><?= e($ids) ?> · coming soon</span>
+                </div>
+            <?php endif; ?>
         <?php endforeach; ?>
 
         <?php if ($user['role'] === 'admin'): ?>

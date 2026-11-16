@@ -2,3 +2,5 @@
 Thumbs.db
 *.log
 test.db
+uploads/*
+!uploads/.htaccess
