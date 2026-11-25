@@ -1,6 +1,6 @@
 #   Organized-Lsg CSC Project
 
-FAHK TABANG WANAKO KASABOT SA BACKEND
+
 
 
 The proposed system is intended to support the work processes of the College of Education Local Student Government. A centralized computerized system could organize documents and records, reduce repetitive paperwork, make student requests easier to monitor, help officers monitor assigned tasks, make report preparation more efficient, and reduce time spent searching for documents and information. 
