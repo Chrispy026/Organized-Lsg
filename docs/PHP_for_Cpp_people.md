@@ -172,3 +172,25 @@ try { ... } catch (Throwable $e) { ... }     // same as  try { } catch (...) { }
 | `!==` | strict "not equal" |
 
 The big difference from PHP: **JavaScript runs in the user's browser; PHP runs on the server.** PHP builds the page first, then JavaScript can change it after it arrives.
+
+## 14. New in the Requests module (and one gotcha)
+
+| Code | Meaning (C++ idea) |
+|---|---|
+| `function ($m) use ($name) { ... }` | A lambda with a capture list: `use` is the `[name]` in `[name](auto m){ ... }` |
+| `global $old;` inside a function | Read a variable from the top-level script, like `extern` |
+| `$cond ? 'a' : 'b'` | The same ternary operator as C++ |
+| `compact('a', 'b')` | Builds `['a' => $a, 'b' => $b]` from variables with those names |
+| `$stmt->rowCount()` | How many rows an UPDATE/DELETE changed (`1` = the claim worked) |
+| `random_int(0, 31)` | A secure random number (unlike `rand()`), used for reference numbers |
+| `catch (PDOException $e)` and `$e->getCode()` | `catch (const DbError& e)` and `e.code()`. `'23000'` means "duplicate or constraint violation" |
+| `UPDATE ... WHERE assigned_to IS NULL` | An *atomic* claim: the database lets only one of two simultaneous clicks win (like a mutex around the check-and-set) |
+
+**GOTCHA: `?>` inside a `//` comment.** In PHP a one-line comment ends at the end of the line OR at a closing `?>` tag, whichever comes first. If you write
+
+```php
+// print it with <?= $x ?>
+function helper() { ... }
+```
+
+PHP leaves PHP mode at the `?>`, and everything after it, including `function helper()`, is treated as plain HTML. The result is "Call to undefined function". Never write the closing tag inside a comment.

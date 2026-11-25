@@ -1,0 +1,129 @@
+
+/* =====================================================================
+   UPDATE (Nov 23): link style, copy button, dashboard panels, admin edit
+   Everything below is ADDED AT THE END so it overrides earlier rules.
+   If you edited style.css yourself, just paste this whole block at the
+   bottom of your file.
+   ===================================================================== */
+
+:root { --link: #0a3d91; }   /* readable blue for links inside sentences (5.8:1 on the sky-blue card) */
+
+/* ---------- Links: the "compromise" ---------- */
+/* 1. No underline at rest on any link ... */
+a,
+p a,
+li a,
+td a,
+.back a,
+.pagination a,
+.updates a,
+.nav-right a,
+.tabs a {
+    text-decoration: none;
+}
+
+/* 2. ... but links inside sentences, lists and tables stay easy to spot:
+      bold + blue, and they get underlined when you point at them or tab to them. */
+p a,
+li a,
+td a,
+.back a,
+.pagination a {
+    color: var(--link);
+    font-weight: 600;
+}
+p a:hover,
+p a:focus-visible,
+li a:hover,
+li a:focus-visible,
+td a:hover,
+td a:focus-visible,
+.back a:hover,
+.back a:focus-visible,
+.pagination a:hover,
+.pagination a:focus-visible {
+    text-decoration: underline;
+}
+
+/* 3. Keyboard users must always see which link is selected. */
+a:focus-visible {
+    outline: 3px solid var(--midnight);
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+.navbar a:focus-visible { outline-color: var(--sky); }
+.nav-right a:hover { text-decoration: none; }
+
+/* ---------- Copy reference number ---------- */
+.ref-actions { text-align: center; margin: 4px 0 12px; }
+.copy-btn { margin: 6px 0 0; }
+.copy-feedback { min-height: 22px; margin: 6px 0 0; font-weight: 600; color: #0b4b1f; }
+.remember { text-align: left; background: #eef4fb; border-radius: 6px; padding: 10px 12px; }
+
+/* ---------- Dashboard: shortcuts panel ---------- */
+.dash-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 24px;
+}
+.panel {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+.panel-wide { grid-column: 1 / -1; }
+.panel h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+    text-align: left;
+    margin-bottom: 8px;
+}
+.panel h2 .count { background: var(--midnight); color: #fff; }
+.panel-empty { text-align: left; color: #333; margin: 8px 0; }
+.panel-more { text-align: left; margin: 8px 0 0; }
+
+.feed { list-style: none; }
+.feed li { border-top: 1px solid #dde4f0; }
+.feed li:first-child { border-top: none; }
+.feed a {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-height: 44px;
+    padding: 10px 6px;
+    border-radius: 6px;
+    color: var(--text);
+    font-weight: 400;
+    text-decoration: none;
+}
+.feed a:hover,
+.feed a:focus-visible { background: #eef4fb; text-decoration: none; }
+.feed-title { display: block; font-weight: 600; color: var(--text); word-break: break-word; }
+.feed-meta  { display: block; font-size: 12px; color: #444; }
+.feed-unread { border-left: 4px solid var(--midnight); }
+
+.tag {
+    flex: none;
+    min-width: 80px;
+    text-align: center;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #fff;
+}
+.tag-request  { background: #1f4e79; }
+.tag-document { background: #0b4b1f; }
+.tag-account  { background: #8a5a00; }
+.tag-update   { background: #555; }
+
+@media (max-width: 800px) {
+    .dash-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- Admin pages ---------- */
+.admin-note { text-align: left; margin: 0 0 12px; }
