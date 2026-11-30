@@ -14,9 +14,9 @@ if ($withSidebar): ?>
                 <div>
                     <h3>Contact</h3>
                     <ul class="foot-list">
-                        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg> <span class="blank">[Add LSG email here]</span></li>
-                        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> <span class="blank">[Add phone number here]</span></li>
-                        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg> <span class="blank">[Add office / address here]</span></li>
+                        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg> <span class="blank">CedLsg@gmail.com</span></li>
+                        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> <span class="blank">+1234567890</span></li>
+                        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg> <span class="blank">CED Office, Ampayon</span></li>
                     </ul>
                 </div>
                 <div>
@@ -29,7 +29,7 @@ if ($withSidebar): ?>
                     </ul>
                 </div>
             </div>
-            <p class="foot-credits"><span class="blank">[Add credits: developers, adviser, school year]</span></p>
+            <p class="foot-credits"><span class="blank">Developed by Loraleigh M. Jovita, Kezziah Lierel L. Jarlos, Christian Jade E. Lapinid · Adviser: Elbert Moyon · CSC 106 · 2026</span></p>
         </footer>
     </div><!-- /.content -->
 <?php endif; ?>
