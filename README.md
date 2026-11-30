@@ -1,3 +1,4 @@
+![Backend: PHP](https://shields.io)
 # Organized-Lsg — Local Student Government Management System
 
 A centralized, web-based management system built for the **College of Education Local Student Government (LSG)** (CSC Project). It replaces fragmented, manual workflows with a unified platform to organize documents, monitor student requests, track officer tasks, manage finances and attendance, and generate reports efficiently.
