@@ -26,7 +26,7 @@ Previously, LSG operations relied on manual record-keeping and scattered communi
 
 * **Backend:** PHP (83.1%)
 * **Database:** MySQL / MariaDB (`database.sql`)
-* **Frontend:** HTML5, CSS3 (`style.css`, `theme.css`, `style_additions_only.css`) — 13.9%
+* **Frontend:** HTML(HTML5), CSS(CSS3) (`style.css`, `theme.css`, `style_additions_only.css`) — 13.9%
 * **Scripting:** JavaScript (`script.js`) — 3.0%
 
 ---
