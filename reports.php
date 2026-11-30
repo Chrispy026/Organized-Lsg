@@ -12,17 +12,17 @@ $user     = require_login($pdo);
 $seeAll   = in_array($user['role'], ['admin', 'executive'], true);
 $canMoney = is_fiscal($user) || is_exec($user);
 
-$types = ['activity' => 'Activity report', 'attendance' => 'Attendance report'];
+$types = ['accomplishment' => 'Accomplishment report', 'activity' => 'Activity report', 'attendance' => 'Attendance report'];
 if ($canMoney) { $types['financial'] = 'Financial report'; }
 
 $committees = $pdo->query('SELECT id, name FROM committees ORDER BY name')->fetchAll();
 
-$type = $_GET['type'] ?? 'activity';
+$type = $_GET['type'] ?? 'accomplishment';
 if ($type === 'financial' && !$canMoney) {                         // BR-001: blocked for other committees
     log_activity($pdo, (int)$user['id'], 'ACCESS_DENIED', 'financial report');
     deny_page($user, 'Financial reports are available to the Fiscal committee only.');
 }
-if (!isset($types[$type])) { $type = 'activity'; }
+if (!isset($types[$type])) { $type = 'accomplishment'; }
 $from = $_GET['from'] ?? date('Y-m-01');
 $to   = $_GET['to']   ?? date('Y-m-t');
 $cid  = (int)($_GET['committee_id'] ?? 0);
@@ -32,9 +32,42 @@ if ($run && (!valid_date($from) || !valid_date($to) || $from > $to)) { $error = 
 if (!$seeAll) { $cid = (int)($user['committee_id'] ?? 0); }       // officers: their own committee only
 if ($seeAll && $cid > 0 && !in_array($cid, array_map('intval', array_column($committees, 'id')), true)) { $cid = 0; }
 
-$rows = []; $extra = [];
+$rows = []; $extra = []; $acc = [];
 if ($run) {
-    if ($type === 'activity') {
+    if ($type === 'accomplishment') {
+        // Everything the committee actually got done in the period (committee rule: officers see their own committee only).
+        $today = date('Y-m-d');
+        $c = $cid > 0 ? ' AND a.committee_id = :c' : '';
+        $p = [':f' => $from, ':t' => $to < $today ? $to : $today]; if ($cid > 0) { $p[':c'] = $cid; }
+        $s = $pdo->prepare('SELECT a.title, a.activity_date, a.venue, k.name AS committee FROM activities a JOIN committees k ON k.id = a.committee_id
+                             WHERE a.activity_date >= :f AND a.activity_date <= :t' . $c . ' ORDER BY a.activity_date');
+        $s->execute($p); $acc['activities'] = $s->fetchAll();
+
+        $p = [':f' => $from, ':t' => $to]; if ($cid > 0) { $p[':c'] = $cid; }
+        $s = $pdo->prepare("SELECT t.title, DATE(t.status_changed_at) AS done_on, u.full_name FROM tasks t JOIN users u ON u.id = t.assigned_to
+                             WHERE t.status = 'Done' AND DATE(t.status_changed_at) >= :f AND DATE(t.status_changed_at) <= :t"
+                             . ($cid > 0 ? ' AND u.committee_id = :c' : '') . ' ORDER BY t.status_changed_at');
+        $s->execute($p); $acc['tasks'] = $s->fetchAll();
+
+        $s = $pdo->prepare("SELECT d.title, d.category, DATE(d.status_changed_at) AS approved_on, k.name AS committee FROM documents d JOIN committees k ON k.id = d.committee_id
+                             WHERE d.status = 'Approved' AND DATE(d.status_changed_at) >= :f AND DATE(d.status_changed_at) <= :t"
+                             . ($cid > 0 ? ' AND d.committee_id = :c' : '') . ' ORDER BY d.status_changed_at');
+        $s->execute($p); $acc['documents'] = $s->fetchAll();
+
+        $s = $pdo->prepare('SELECT COUNT(*) FROM attendance_records r WHERE r.record_date >= :f AND r.record_date <= :t' . ($cid > 0 ? ' AND r.committee_id = :c' : ''));
+        $s->execute($p); $acc['meetings'] = (int)$s->fetchColumn();
+
+        // Student requests resolved (privacy: counts only, no names). Not for executives; officers see only their own.
+        $acc['requests'] = null;
+        if (!is_exec($user)) {
+            $q = "SELECT r.status, COUNT(*) AS n FROM requests r WHERE r.status IN ('Approved','Declined','Completed')
+                     AND DATE(r.status_changed_at) >= :f AND DATE(r.status_changed_at) <= :t";
+            $p2 = [':f' => $from, ':t' => $to];
+            if ($user['role'] !== 'admin') { $q .= ' AND r.assigned_to = :me'; $p2[':me'] = $user['id']; }
+            $s = $pdo->prepare($q . ' GROUP BY r.status'); $s->execute($p2);
+            $acc['requests'] = array_column($s->fetchAll(), 'n', 'status');
+        }
+    } elseif ($type === 'activity') {
         $sql = 'SELECT a.title, a.activity_date, a.venue, a.budget, c.name AS committee FROM activities a JOIN committees c ON c.id = a.committee_id
                  WHERE a.activity_date >= :f AND a.activity_date <= :t';
         $p = [':f' => $from, ':t' => $to];
@@ -92,7 +125,35 @@ require __DIR__ . '/includes/header.php';
         <?php if (!$seeAll): ?><p class="note">Committee: <?= e($user['committee'] ?? '—') ?></p>
         <?php elseif ($cid > 0): foreach ($committees as $c) { if ((int)$c['id'] === $cid) { echo '<p class="note">Committee: ' . e($c['name']) . '</p>'; } } endif; ?>
 
-        <?php if (!$rows): ?>
+        <?php if ($type === 'accomplishment'): ?>
+            <?php $reqTotal = $acc['requests'] ? array_sum($acc['requests']) : 0; ?>
+            <div class="stats">
+                <div class="stat"><strong><?= count($acc['activities']) ?></strong><span>Activities held</span></div>
+                <div class="stat"><strong><?= count($acc['tasks']) ?></strong><span>Tasks completed</span></div>
+                <div class="stat"><strong><?= count($acc['documents']) ?></strong><span>Documents approved</span></div>
+                <div class="stat"><strong><?= $acc['meetings'] ?></strong><span>Meetings / attendance records</span></div>
+                <?php if ($acc['requests'] !== null): ?><div class="stat"><strong><?= $reqTotal ?></strong><span>Student requests resolved</span></div><?php endif; ?>
+            </div>
+            <?php if (!$acc['activities'] && !$acc['tasks'] && !$acc['documents'] && !$acc['meetings'] && !$reqTotal): ?>
+                <p class="empty">No accomplishments recorded for this period.</p>
+            <?php endif; ?>
+            <?php if ($acc['activities']): ?><h3 style="margin:14px 0 6px">Activities held</h3>
+            <div class="table-wrap"><table><thead><tr><th>Date</th><th>Activity</th><th>Committee</th><th>Venue</th></tr></thead><tbody>
+            <?php foreach ($acc['activities'] as $a): ?><tr><td data-label="Date"><?= e($a['activity_date']) ?></td><td data-label="Activity"><?= e($a['title']) ?></td><td data-label="Committee"><?= e($a['committee']) ?></td><td data-label="Venue"><?= e($a['venue'] ?: '—') ?></td></tr><?php endforeach; ?>
+            </tbody></table></div><?php endif; ?>
+            <?php if ($acc['tasks']): ?><h3 style="margin:14px 0 6px">Tasks completed</h3>
+            <div class="table-wrap"><table><thead><tr><th>Completed on</th><th>Task</th><th>Done by</th></tr></thead><tbody>
+            <?php foreach ($acc['tasks'] as $a): ?><tr><td data-label="Completed on"><?= e($a['done_on']) ?></td><td data-label="Task"><?= e($a['title']) ?></td><td data-label="Done by"><?= e($a['full_name']) ?></td></tr><?php endforeach; ?>
+            </tbody></table></div><?php endif; ?>
+            <?php if ($acc['documents']): ?><h3 style="margin:14px 0 6px">Documents approved</h3>
+            <div class="table-wrap"><table><thead><tr><th>Approved on</th><th>Document</th><th>Category</th><th>Committee</th></tr></thead><tbody>
+            <?php foreach ($acc['documents'] as $a): ?><tr><td data-label="Approved on"><?= e($a['approved_on']) ?></td><td data-label="Document"><?= e($a['title']) ?></td><td data-label="Category"><?= e($a['category']) ?></td><td data-label="Committee"><?= e($a['committee']) ?></td></tr><?php endforeach; ?>
+            </tbody></table></div><?php endif; ?>
+            <?php if ($reqTotal): ?><h3 style="margin:14px 0 6px">Student requests resolved</h3>
+            <div class="table-wrap"><table><thead><tr><th>Outcome</th><th>Count</th></tr></thead><tbody>
+            <?php foreach ($acc['requests'] as $st => $n): ?><tr><td data-label="Outcome"><?= e($st) ?></td><td data-label="Count"><?= (int)$n ?></td></tr><?php endforeach; ?>
+            </tbody></table></div><?php endif; ?>
+        <?php elseif (!$rows): ?>
             <p class="empty">No records found for this period.</p>
         <?php elseif ($type === 'activity'): ?>
             <?php $sum = 0; ?>

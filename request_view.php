@@ -122,6 +122,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             flash('success', 'Category updated.');
         }
 
+    } elseif ($action === 'priority' && $canManage) {
+        $prio = $_POST['priority'] ?? '';
+        if (!in_array($prio, REQUEST_PRIORITIES, true)) {
+            flash('error', 'Invalid priority.');
+        } else {
+            $u = $pdo->prepare('UPDATE requests SET priority = :p WHERE id = :id');
+            $u->execute([':p' => $prio, ':id' => $id]);
+            log_activity($pdo, (int)$user['id'], 'REQUEST_PRIORITY', $ref . ' -> ' . $prio);
+            flash('success', 'Priority updated.');
+        }
+
     } else {
         flash('error', 'That action is not allowed.');
     }
@@ -153,6 +164,7 @@ require __DIR__ . '/includes/header.php';
 
     <dl class="details">
         <div><dt>Status</dt><dd><span class="badge <?= e(request_status_class($req['status'])) ?>"><?= e($req['status']) ?></span></dd></div>
+        <div><dt>Priority</dt><dd><span class="badge <?= e(priority_class($req['priority'])) ?>"><?= e($req['priority']) ?></span></dd></div>
         <div><dt>Request type</dt><dd><?= e($req['category']) ?></dd></div>
         <div><dt>Submitted</dt><dd><?= e($req['created_at']) ?></dd></div>
         <div><dt>Assigned to</dt><dd><?= e($req['assignee'] ?? 'Unassigned') ?></dd></div>
@@ -207,6 +219,18 @@ require __DIR__ . '/includes/header.php';
                 <?php endforeach; ?>
             </select>
             <button type="submit" name="action" value="status" class="btn-small">Update status</button>
+        </form>
+
+        <h2 class="section">Priority</h2>
+        <form method="post" class="status-form">
+            <?= csrf_field() ?>
+            <label for="priority">Priority</label>
+            <select id="priority" name="priority">
+                <?php foreach (REQUEST_PRIORITIES as $p): ?>
+                    <option value="<?= e($p) ?>" <?= $p === $req['priority'] ? 'selected' : '' ?>><?= e($p) ?></option>
+                <?php endforeach; ?>
+            </select>
+            <button type="submit" name="action" value="priority" class="btn-small">Save priority</button>
         </form>
 
         <h2 class="section">Category</h2>

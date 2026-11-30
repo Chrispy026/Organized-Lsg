@@ -27,6 +27,22 @@ const PROGRAMS = [
     'BSED Science',
 ];
 
+// Priority is set by officers, never by the student. Complaints start as High.
+const REQUEST_PRIORITIES = ['Low', 'Normal', 'High', 'Urgent'];
+
+function default_priority(string $category): string
+{
+    return $category === 'Complaint / Concern' ? 'High' : 'Normal';
+}
+
+function priority_class(string $p): string
+{
+    return 'prio-' . strtolower($p);
+}
+
+// SQL snippet that sorts Urgent first (works on MySQL and SQLite, unlike FIELD()).
+const PRIORITY_ORDER_SQL = "CASE r.priority WHEN 'Urgent' THEN 0 WHEN 'High' THEN 1 WHEN 'Normal' THEN 2 ELSE 3 END";
+
 const YEAR_LEVELS = ['1st Year', '2nd Year', '3rd Year', '4th Year', '5th Year'];
 
 // What a valid reference number looks like, e.g.  LSG-2026-K7M4QX

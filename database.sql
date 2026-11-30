@@ -43,7 +43,7 @@ CREATE TABLE IF NOT EXISTS activity_log (
 ) ENGINE=InnoDB;
 
 -- ---------- starter data ----------
-INSERT IGNORE INTO committees (name) VALUES ('Secretariat'), ('Fiscal');
+INSERT IGNORE INTO committees (name) VALUES ('Secretariat'), ('Fiscal'), ('PRO');
 
 -- =====================================================================
 -- DOCUMENT MODULE (FR-003 to FR-009)
@@ -212,3 +212,11 @@ CREATE TABLE IF NOT EXISTS financial_records (
     FOREIGN KEY (committee_id) REFERENCES committees(id),
     FOREIGN KEY (recorded_by)  REFERENCES users(id)
 ) ENGINE=InnoDB;
+
+
+-- =====================================================================
+-- Nov 29 update (client review): request priority + PRO committee
+-- Safe to import again.
+-- =====================================================================
+ALTER TABLE requests ADD COLUMN IF NOT EXISTS priority ENUM('Low','Normal','High','Urgent') NOT NULL DEFAULT 'Normal';
+INSERT IGNORE INTO committees (name) VALUES ('PRO');

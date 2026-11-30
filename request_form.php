@@ -52,12 +52,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $pdo->beginTransaction();     // all three inserts succeed together, or none do
 
             $stmt = $pdo->prepare(
-                'INSERT INTO requests (reference_no, student_name, program, year_level, category, details)
-                 VALUES (:ref, :name, :program, :year, :category, :details)'
+                'INSERT INTO requests (reference_no, student_name, program, year_level, category, details, priority)
+                 VALUES (:ref, :name, :program, :year, :category, :details, :priority)'
             );
             $stmt->execute([
                 ':ref' => $candidate, ':name' => $name, ':program' => $program,
                 ':year' => $year, ':category' => $category, ':details' => $details,
+                ':priority' => default_priority($category),
             ]);
             $requestId = (int)$pdo->lastInsertId();
 

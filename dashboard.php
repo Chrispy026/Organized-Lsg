@@ -14,6 +14,7 @@
 require __DIR__ . '/includes/config.php';
 require __DIR__ . '/includes/auth.php';
 require __DIR__ . '/includes/planner.php';
+require __DIR__ . '/includes/requests.php';
 
 // If nobody is logged in (or the account is inactive), this line redirects away and the
 // rest of the page never runs. It returns the current user's details otherwise.
@@ -38,12 +39,13 @@ $rows = [];
 if (!$isExec) {
 $unassignedCount = (int)$pdo->query('SELECT COUNT(*) FROM requests WHERE assigned_to IS NULL')->fetchColumn();
 $rows = $pdo->query(
-    'SELECT id, reference_no, category, created_at FROM requests
-      WHERE assigned_to IS NULL ORDER BY created_at DESC, id DESC LIMIT 3'
+    "SELECT r.id, r.reference_no, r.category, r.priority, r.created_at FROM requests r
+      WHERE r.assigned_to IS NULL ORDER BY " . PRIORITY_ORDER_SQL . ", r.created_at DESC, r.id DESC LIMIT 3"
 )->fetchAll();
 foreach ($rows as $r) {
+    $flag = in_array($r['priority'], ['High', 'Urgent'], true) ? $r['priority'] . ' priority · ' : '';
     add_item($attention, 'Request', 'tag-request', 'New request waiting to be claimed',
-        $r['reference_no'] . ' · ' . $r['category'] . ' · ' . substr($r['created_at'], 0, 16),
+        $flag . $r['reference_no'] . ' · ' . $r['category'] . ' · ' . substr($r['created_at'], 0, 16),
         'request_view.php?id=' . (int)$r['id']);
 }
 if ($unassignedCount > count($rows)) {
@@ -122,6 +124,18 @@ if ($isAdmin) {
 // The number in the heading = how many real things need attention
 // (not the number of rows, because the "See all ..." rows are shortcuts, not things).
 $attentionTotal = $unassignedCount + $myOpenCount + $reviewCount + $pendingCount;
+
+// Open requests grouped by category (officers and admins only).
+$catSummary = [];
+if (!$isExec) {
+    $catSummary = $pdo->query(
+        "SELECT category,
+                SUM(CASE WHEN status IN ('Submitted','In Review') THEN 1 ELSE 0 END) AS open_n,
+                SUM(CASE WHEN status IN ('Submitted','In Review') AND priority IN ('High','Urgent') THEN 1 ELSE 0 END) AS urgent_n,
+                COUNT(*) AS total_n
+           FROM requests GROUP BY category ORDER BY category"
+    )->fetchAll();
+}
 
 /* ===================== "Recent updates" (my notifications) ===================== */
 $stmt = $pdo->prepare(
@@ -245,6 +259,27 @@ require __DIR__ . '/includes/header.php';
                 <p class="panel-more"><a href="calendar.php">Open the calendar</a></p>
             <?php endif; ?>
         </section>
+
+        <?php if (!$isExec): ?>
+        <section class="panel panel-wide" aria-labelledby="cat-title">
+            <h2 id="cat-title">Requests by category</h2>
+            <?php if (!$catSummary): ?>
+                <p class="panel-empty">No student requests yet.</p>
+            <?php else: ?>
+            <div class="table-wrap"><table>
+                <thead><tr><th>Category</th><th>Open</th><th>High / Urgent</th><th>All time</th></tr></thead>
+                <tbody>
+                <?php foreach ($catSummary as $c): ?>
+                    <tr><td data-label="Category"><a href="requests.php?view=<?= $isAdmin ? 'all' : 'unassigned' ?>&amp;category=<?= urlencode($c['category']) ?>"><?= e($c['category']) ?></a></td>
+                        <td data-label="Open"><?= (int)$c['open_n'] ?></td>
+                        <td data-label="High / Urgent"><?= (int)$c['urgent_n'] ?></td>
+                        <td data-label="All time"><?= (int)$c['total_n'] ?></td></tr>
+                <?php endforeach; ?>
+                </tbody></table></div>
+            <p class="panel-more"><a href="requests.php">Open requests</a></p>
+            <?php endif; ?>
+        </section>
+        <?php endif; ?>
 
         <?php if ($isExec): ?>
         <section class="panel panel-wide" aria-labelledby="prog-title">
