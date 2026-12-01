@@ -1,7 +1,7 @@
 
 # Organized-Lsg — Local Student Government Management System
 
-A centralized, web-based management system built for the **College of Education Local Student Government (LSG)** (CSC Project). It replaces fragmented, manual workflows with a unified platform to organize documents, monitor student requests, track officer tasks, manage finances and attendance, and generate reports efficiently.
+A centralized web-based management system designed for the College of Education Local Student Government (LSG) as a project. It brings scattered documents, requests, and records into one platform, so officers spend less time searching, following up, and doing paperwork by hand. The system supports document archiving, student request tracking, officer task and deadline monitoring, financial and attendance records, and automated report generation. Role-based access keeps sensitive files, such as finance papers, limited to the right committees. It can be used on both desktop and mobile.
 
 ---
 
