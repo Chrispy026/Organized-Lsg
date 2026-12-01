@@ -7,7 +7,7 @@ A centralized web-based management system designed for the College of Education 
 
 ## Problem & Purpose
 
-Previously, LSG operations relied on manual record-keeping and scattered communication channels, making files hard to locate, student requests difficult to follow up on, and report preparation repetitive. **Organized-Lsg** centralizes these processes into one accessible system so officers and students can collaborate seamlessly.(lora)
+Previously, LSG operations relied on manual record-keeping and scattered communication channels, making files hard to locate, student requests difficult to follow up on, and report preparation repetitive. **Organized-Lsg** centralizes these processes into one accessible system so officers and students can collaborate seamlessly.
 
 ---
 
@@ -34,7 +34,7 @@ Previously, LSG operations relied on manual record-keeping and scattered communi
 * **Backend:** PHP (83.1%)
 * **Database:** MySQL / MariaDB (`database.sql`)
 * **Frontend:** HTML(HTML5), CSS(CSS3) (`style.css`, `theme.css`, `style_additions_only.css`) — 13.9%
-* **Scripting:** JavaScript (`script.js`) — 3.0%(lora)
+* **Scripting:** JavaScript (`script.js`) — 3.0%
 
 ---
 
