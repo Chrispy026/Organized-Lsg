@@ -7,19 +7,19 @@ A centralized web-based management system designed for the College of Education 
 
 ## 📋 Problem & Purpose
 
-Previously, LSG operations relied on manual record-keeping and scattered communication channels, making files hard to locate, student requests difficult to follow up on, and report preparation repetitive. **Organized-Lsg** centralizes these processes into one accessible system so officers and students can collaborate seamlessly.
+Previously, LSG operations relied on manual record-keeping and scattered communication channels, making files hard to locate, student requests difficult to follow up on, and report preparation repetitive. **Organized-Lsg** centralizes these processes into one accessible system so officers and students can collaborate seamlessly.(lora)
 
 ---
 
 ## ✨ Key Features
 
-* **Authentication & Role-Based Access:** Separate login portals for students and staff/officers (`login.php`, `staff_login.php`, `register.php`), plus admin account management (`admin_accounts.php`) and activity audit logs (`admin_log.php`).
-* **Centralized Document Repository:** Upload, view, and download official LSG files and records in one place (`documents.php`, `document_upload.php`, `document_view.php`, `document_download.php`).
-* **Student Request Tracking:** Digital submission and status monitoring for student requests, eliminating repeated manual follow-ups (`requests.php`, `request_form.php`, `request_status.php`, `request_view.php`).
-* **Activity, Calendar & Attendance Management:** Schedule events, log activities, and track student/officer attendance (`calendar.php`, `activity_form.php`, `attendance.php`).
-* **Officer Task Management:** Assign and monitor tasks across LSG officers to keep deadlines on track (`tasks.php`).
-* **Financial Tracking & Reporting:** Record financial transactions and compile automated system reports (`finance.php`, `reports.php`).
-* **Real-Time Notifications:** Stay updated on request statuses, assigned tasks, and announcements (`notifications.php`, `notification_open.php`).
+●Authentication & Role-Based Access: Separate student and staff/officer logins, admin account management, and audit logs for accountability.
+●Centralized Document Repository: Upload, view, and download official LSG files in one place.
+●Student Request Tracking: Online submission with live status updates, eliminating repeated follow-ups.
+●Activity, Calendar & Attendance Management: Event scheduling, activity records, and attendance monitoring.
+●Officer Task Management: Task assignment and progress tracking to keep deadlines on schedule.
+●Financial Tracking & Reporting: Transaction recording and automated report generation.
+●Real-Time Notifications: Alerts for request updates, tasks, and announcements.
 
 ---
 
@@ -28,7 +28,7 @@ Previously, LSG operations relied on manual record-keeping and scattered communi
 * **Backend:** PHP (83.1%)
 * **Database:** MySQL / MariaDB (`database.sql`)
 * **Frontend:** HTML(HTML5), CSS(CSS3) (`style.css`, `theme.css`, `style_additions_only.css`) — 13.9%
-* **Scripting:** JavaScript (`script.js`) — 3.0%
+* **Scripting:** JavaScript (`script.js`) — 3.0%(lora)
 
 ---
 
