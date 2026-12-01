@@ -23,7 +23,7 @@ You need XAMPP (Apache, PHP and MySQL), Git and VS Code.
 1. Clone the repository into XAMPP's web folder:
    ```
    cd C:\xampp\htdocs
-   git clone <repository-url> organized
+   git clone <(https://github.com/Chrispy026/Organized-Lsg)> organized
    ```
 2. Start **Apache** and **MySQL** in the XAMPP Control Panel.
 3. Open phpMyAdmin (`http://localhost/phpmyadmin`) and import `database.sql`. It is safe to import again after updates.
