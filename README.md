@@ -14,11 +14,17 @@ Previously, LSG operations relied on manual record-keeping and scattered communi
 ## Key Features
 
 ●Authentication & Role-Based Access: Separate student and staff/officer logins, admin account management, and audit logs for accountability.
+
 ●Centralized Document Repository: Upload, view, and download official LSG files in one place.
+
 ●Student Request Tracking: Online submission with live status updates, eliminating repeated follow-ups.
+
 ●Activity, Calendar & Attendance Management: Event scheduling, activity records, and attendance monitoring.
+
 ●Officer Task Management: Task assignment and progress tracking to keep deadlines on schedule.
+
 ●Financial Tracking & Reporting: Transaction recording and automated report generation.
+
 ●Real-Time Notifications: Alerts for request updates, tasks, and announcements.
 
 ---
